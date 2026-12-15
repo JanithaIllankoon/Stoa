@@ -20,6 +20,23 @@ It's named after the stoa, the plain colonnade where the Stoics taught: square p
 
 The full rules, layouts for phone, desktop and web, components and a final checklist are in [DESIGN.md](DESIGN.md).
 
+## Before And After
+
+The same prompt, given to an AI agent twice in fresh sessions: once on its own, and once with "Read DESIGN.md first and follow it." added. The divider sweeps across each section to show the difference.
+
+<p align="center">
+  <img src="assets/stoa-before-after.gif" alt="A freight company website built from a plain prompt, compared section by section with the same site built following Stoa" width="100%">
+</p>
+
+<details>
+<summary>The prompt used</summary>
+
+```
+Build a single-file HTML desktop website for Tidewell, a small freight shipping company. Include a top navigation bar, a hero section with a headline and call-to-action buttons, a shipment tracking section with a table of 8 active shipments (ID, origin, destination, status, ETA, weight, carrier), three pricing plans with a button each, a "How It Works" section with 4 steps, and a footer with contact details and links. Use realistic sample data. Design it for a 1440px wide screen.
+```
+
+</details>
+
 ## How To Use It
 
 Copy [DESIGN.md](DESIGN.md) into your project, then tell your agent to follow it. For example, add this line to your `CLAUDE.md`, `AGENTS.md` or other agent instructions:
