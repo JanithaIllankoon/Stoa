@@ -93,6 +93,8 @@ Capitalise The First Letter Of Every Word, small words included, in:
 
 Plain sentence case is kept only for running sentences that explain something: paragraph text, the body of an info pop-up, help text under a field, error explanations. Type the words in Title Case in the source; don't rely on `text-transform: capitalize`, which gets words like "can't" and IDs wrong.
 
+Units, abbreviations, codes and IDs keep their normal form inside Title Case text: "< 15 min", "40 kg", "3 hrs", "ETA", "LTL", "20′/40′", "iOS", "emp-0042". Write "Average Wait: 12 min", not "12 Min".
+
 ### 4.2 Highlighting words in a heading
 
 Many agents split a hero headline into a bold first line and a second line in italics, a serif font, a gradient or a lighter weight ("Ship Freight / *without the guesswork*"). Don't. The whole heading keeps one font, one weight and one style.
@@ -339,7 +341,7 @@ These win over anything else in this file.
 4. Flat and bold, with sharp corners. Everything is a solid colour. No glows.
 5. Buttons are either solid colour with no outline, or a bold outline with a transparent fill. Never an outline plus a solid colour.
 6. On information dense screens, hide extra detail behind info icons that show it on hover or in a pop-up.
-7. Headings, main text labels and all button text are in Title Case.
+7. Headings, main text labels and all button text are in Title Case. Units, abbreviations and codes keep their normal form (15 min, kg, ETA).
 8. Use white space as much as possible instead of containers. Don't put content inside cards or boxes; create the distinction with space.
 9. Make icons and artwork to match the chosen palette: write SVGs where needed, and use an image generation skill if one is available for detailed art.
 10. No eyebrows (kickers): no small labels above headings like "02 / Pricing Plans", and no decorative uppercase text anywhere.
