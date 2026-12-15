@@ -1,0 +1,310 @@
+# Stoa
+
+*A design guide for flat, bold, sharp interfaces built on white space and restraint.*
+
+Read this whole file before building or restyling any screen (web, mobile web, desktop, Android or iOS). It describes one house style. Follow it unless the user asks for something different in their own message. Section 11 lists the golden rules: they win over everything else here.
+
+The style works for light and dark themes, phone apps, desktop consoles and websites. There is no fixed palette. Each product picks its own colours (section 3). The look comes from the rules, not from any particular colour.
+
+---
+
+## 1. The core idea
+
+**Clean, evenly spaced, flat and bold. Sharp corners. White space instead of containers.**
+
+Every screen should look like it was printed: content sits straight on the page, grouped by space, alignment and bold headings, not boxed into cards. Square corners, no shadows, no glows, no gradients, no see-through layers. Anything that does have a fill is one solid colour. One accent colour does all the pointing. Bold type does the heavy lifting.
+
+If a screen could pass as a generic SaaS template (a grid of rounded white cards on a grey page, soft shadows, a gradient button, glassy blur, emoji in headings), it is wrong.
+
+---
+
+## 2. Hard rules (never break these)
+
+1. **0px corners everywhere.** Put `* { border-radius: 0; }` in the base styles. No pills, no rounded buttons, no rounded avatars, no rounded inputs. Avatars are squares with initials.
+2. **Solid colour only.** Every surface, button, badge and icon tile is one flat colour. No gradients, no glassy blur (`backdrop-filter`), no semi-transparent panels, no textures. The only exception is the dimmed backdrop behind an open dialog.
+3. **No shadows and no glows.** No `box-shadow` for elevation, no coloured glow rings, no pulsing halos, no text shadows. An `inset` box-shadow is allowed only as a solid edge bar (section 6.4).
+4. **White space, not containers.** Don't put content in cards, boxes or panels. Separate sections and groups with space, alignment and headings (section 5.1). Never draw a border around a group of content. Hairline `1px` lines are only for table rows, a header underline, or a divider in a sidebar.
+5. **Buttons are either solid or outlined, never both** (section 6.1).
+6. **Button text stays on one line, and buttons in a group are the same size** (section 6.1).
+7. **Title Case** for headings, labels, buttons, tabs, badges and navigation (section 4.1).
+8. **One accent colour per product**, plus neutrals, plus status colours (ok, warn, error) used only for status.
+9. **Even spacing.** Use a small set of spacing values and repeat them. The same kind of gap is the same size everywhere on the screen.
+10. **Hide scrollbars**: `* { scrollbar-width: none; } *::-webkit-scrollbar { display: none; }`. Scrolling still works.
+11. **Tabular numbers** for anything that counts, times, scores or IDs: `font-variant-numeric: tabular-nums`.
+12. **No emoji in the UI.** Use drawn line icons (section 7).
+13. **Visible focus**: a solid 2–3px outline in the accent or ink colour on `:focus-visible`. Never remove it. (This is for keyboard users and is the one place an outline appears on a solid element.)
+14. **Respect `prefers-reduced-motion`**: turn every animation off and show the final state.
+
+---
+
+## 3. Colour
+
+No fixed palette. Pick a light or dark theme and one accent that suits the product, then fill these roles:
+
+| Role | Purpose | How to choose it |
+|---|---|---|
+| `--bg` | The page | White on light themes; a near-black (around `#151515`) on dark themes |
+| `--card` | Rare: dialogs, table header row, the one focus block (section 5.1) | A small step away from `--bg`: a cool or neutral light grey, or a lighter charcoal |
+| `--control` | Buttons, inputs, chips | A small step away from `--bg`, so controls read as solid blocks on the open page |
+| `--hover` | Hover fill | One more step darker (light theme) or lighter (dark theme) than `--control` |
+| `--ink` / `--text` | Main text | A tinted near-black (navy, charcoal) on light; a warm off-white on dark. Pure black or white only for a deliberately black-and-white product |
+| `--muted` | Secondary text | The ink colour pulled toward grey; must still pass 4.5:1 contrast on `--bg` |
+| `--line` | Hairlines only | Slightly darker than `--card` |
+| `--accent` | The one accent | A strong, saturated colour. A lighter tint of it may be used as a second "soft" accent |
+| `--wash` | Pale accent fill | A very pale version of the accent, for info buttons, the selected tab, and a focus block or alert band when one is needed |
+| `--ok` / `--warn` / `--error` | Status | Deep, readable green, amber and red, each with a pale wash for an alert band |
+
+Rules:
+- The accent is used for: the primary action, the selected state, the key number, and the brand word. Nothing else.
+- Status colours appear only where a status is shown.
+- Text on a wash uses the strong version of the same colour.
+- A large solid block of ink (a dark sidebar, a full-width dark band, a dark half of a split screen) is a good way to create hierarchy. Use it once per screen at most.
+- Check contrast: body text 4.5:1, large headings and icons 3:1.
+
+---
+
+## 4. Typography
+
+- **Body font**: DM Sans first, then `Segoe UI`, `Inter`, `system-ui`. 15–16px, line height 1.45–1.5.
+- **Display font** (headings, big numbers): bold. Either the body font at weight 600–700 (calmer) or a heavy grotesk at 800–900 such as Archivo Black or Arial Black (louder). Choose per product.
+- **Tight tracking on big type**: headings use negative letter spacing, around `-0.025em` for 600 weight and `-0.04em` to `-0.065em` for black weights. Line height 0.95–1.2.
+- **Fluid sizes** with `clamp()`: h1 `clamp(43px, 7.4vw, 82px)` for posters, about 39–46px for app pages; h2 `clamp(22px, 3vw, 30px)`.
+- **Eyebrow labels** (small text above a heading, field labels in detail lists): 12–13px, weight 500–700, muted colour, Title Case ("Right Now", "Next Step"). Small uppercase with wide letter spacing is allowed only for table column headers and sidebar group names.
+- **Monospace** (`ui-monospace, Cascadia Mono, Consolas`) for IDs, hashes, IP addresses, codes. Slightly smaller (13–14px) and muted when secondary.
+- **Muted secondary text** at 13–14px sits right under a title.
+- Use `text-wrap: balance` on headings.
+- Metadata lines use a separator with spaces: `Order #1048 / Express / Placed At 09:42 UTC` or `Today · Route 2`.
+
+### 4.1 Title Case
+
+Capitalise The First Letter Of Every Word, small words included, in:
+- headings and page titles ("Choose Your Workspace", "Evidence Timeline")
+- buttons ("Save Changes", "Send Invite", "Can't Find It? Search All Files")
+- tabs, navigation items, badges, chips and tags ("Alert Queue", "In Progress", "No Active Alerts")
+- eyebrows, field labels and subtitles ("Track Every Order From Start To Finish")
+- dialog and pop-up titles
+
+Plain sentence case is kept only for running sentences that explain something: paragraph text, the body of an info pop-up, help text under a field, error explanations. Type the words in Title Case in the source; don't rely on `text-transform: capitalize`, which gets words like "can't" and IDs wrong.
+
+---
+
+## 5. Spacing and layout
+
+- **Even spacing scale**: pick a few values and use only those, for example 4, 8, 16, 24, 40, 64, 96px. Siblings of the same kind always get the same gap.
+- **Page width**: content max 1000px for reading and logging apps, up to about 1840px for data consoles.
+- **Gutter**: `clamp(16px, 3vw, 28px)` on mobile, wider on desktop.
+- Use CSS grid with fixed column templates so things line up down the page (for example every bar chart row starts and ends in the same place, using `subgrid`).
+- Edges line up: the left edge of headings, text and buttons in one column is the same line.
+- Long text breaks with `overflow-wrap: anywhere`, so nothing overflows on a phone.
+
+### 5.1 White space instead of containers
+
+Content sits directly on the page. Space does the job that cards, boxes and panels do in most templates.
+
+How to group without containers:
+- **Proximity**: items that belong together sit close; groups sit far apart. Space between groups must be clearly bigger than space inside a group, at least 2–3 times. A good ladder: 4–8px between a label and its value, 16–24px between items in a group, 40–64px between groups, 64–96px between page sections (about two thirds of that on phones).
+- **One left edge**: everything in a column starts on the same line. Alignment is what makes a box unnecessary.
+- **Headings as dividers**: a bold heading (with an optional muted eyebrow above it) opens each section. The space above a heading is about twice the space below it, so the heading belongs to what follows.
+- **Type weight and size** carry the hierarchy: bold for names and values, muted for labels and meta, big for the one number that matters.
+- **Columns**: on desktop, put related groups side by side in a grid with a wide gap (40px+) instead of boxing each one.
+- **Hairlines** (1px `--line`) only where a long list or table needs row separation. Never around a group.
+
+What may still have a solid fill:
+- Controls: buttons, inputs, chips, badges, info buttons.
+- Page regions that run edge to edge: a sidebar, a top bar, a bottom tab bar, one half of a split screen, a full-width illustration band. These are parts of the page, not boxes on it.
+- Dialogs, bottom sheets and tooltips.
+- A table's header row.
+- **At most one focus block per screen** for the thing that needs attention right now (the current step of a journey, an active alert). Use it only if space and type can't make it stand out enough on their own.
+
+If you're about to wrap something in a box, first try more space above and below it, a bigger heading, or moving it to its own column.
+
+### 5.2 Mobile layout
+
+- Top bar: square logo mark plus product name on the left, square icon buttons on the right (language, help).
+- Identity strip under it: who is using the app, their role in muted text, then square action blocks.
+- Status line: an icon and a short status ("No Active Alerts") on the open page, with its action on the right. It only becomes a solid full-width band when something needs attention.
+- Main content follows a **vertical spine**: a thin coloured line down the left with square nodes for each step. The content of each step sits on the page beside its node, with no box. The current step gets a solid accent node, a bigger heading and its actions; past steps are solid squares; future steps are pale squares with muted text. The current step may be the screen's one focus block (5.1) if it still doesn't stand out.
+- Lists inside a step (people, places, items) are plain rows separated by space or a hairline, not white boxes.
+- Primary action is a **full-width solid button** near the thumb. Secondary actions sit in a row of **equal width** blocks under it.
+- **Bottom tab bar**: equal width tabs, icon over label, the current tab gets a washed fill and a 3px accent bar on its top edge.
+- Touch targets at least 44px tall.
+
+### 5.3 Desktop layout
+
+- **Solid ink sidebar** about 240px wide: logo at top, a small label for the section, nav items 52px tall; the current item is inverted (white block, ink text) with a count on the right. The signed-in user (square initials avatar, name, role) and "Sign Out" sit at the bottom.
+- Main column: a thin top line with the back link on the left and date / timezone on the right, then a 1px rule.
+- Big heading with status badges inline next to it, then a muted metadata line.
+- **Two-column split** for detail pages: evidence on the left (about 62%), the decision on the right, separated by a wide gap (40px+), both on the open page. Explanations like "Why This Alert Fired" are a heading and a sentence, not a grey box.
+- Tables: header row on a solid `--card` fill with small labels, rows separated by 1px lines, row hover is a very light solid fill. No zebra stripes, no box around the table.
+- Detail lists (`dl`): muted label on the left, bold value on the right.
+
+### 5.4 Websites and landing pages
+
+- No card grids. Features, steps and benefits are columns of heading + sentence on the open page, or alternating full-width rows of text and illustration.
+- Sections are separated by large space (64–96px), and now and then by a full-width solid colour band that runs edge to edge.
+- Big numbers and short claims stand alone with lots of space around them.
+
+### 5.5 Split screen (sign-in, welcome, empty states)
+
+- Left half: solid ink block with the logo top-left, one large flat illustration in the middle, a small label bottom-left ("Employee Portal").
+- Right half: plain page colour, a huge bold heading, one muted sentence, then the form or the single action.
+- On mobile the illustration half collapses to a short band on top, or disappears.
+
+---
+
+## 6. Components
+
+### 6.1 Buttons
+
+**Two styles only. Pick one per button:**
+- **Solid**: a solid fill (accent, ink or `--control`) with no outline or border.
+- **Outline**: a bold 2–3px solid outline in the accent or ink colour with a transparent fill. The text is the same colour as the outline.
+
+Never put an outline on a solid button, never use a thin 1px outline, and never use a tinted or semi-transparent fill.
+
+Shape and size:
+- 0px corners, fixed height 44–48px, `padding: 0 16–24px`, bold text (600–700), Title Case.
+- **Primary**: solid accent or ink with white text, often full width, can end with an arrow icon ("Save Decision →").
+- **Secondary**: solid `--control` with ink text, or the outline style.
+- **Text link**: accent coloured, bold, underlined on hover. Only for low-weight actions like "View All".
+- Hover changes the solid fill one step (outline buttons fill solid on hover); active nudges down 1px (`transform: translateY(1px)`).
+- Disabled: solid grey fill with muted text.
+
+**One line, always.** Button text must never wrap to a second line and must never be cut off with "…".
+- Set `white-space: nowrap` on every button.
+- If a label doesn't fit, fix the label: shorten it to the verb and object ("Search Files" instead of "Can't Find It? Search All Files"), move the extra words into an eyebrow above the button or into an info pop-up, or stack the group vertically.
+- Don't shrink the font to make it fit.
+- Check every button at 375px wide, and in every language the app supports.
+
+**Same size in a group.** Buttons that sit together are the same width and height.
+- A row of buttons uses a grid of equal columns: `display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 6px;`. Don't size each button to its own text.
+- Stacked buttons are all full width.
+- If the longest label won't fit in an equal column, shorten the labels or stack the buttons; don't make one button wider than the others.
+- Segmented choices (Reviewed / Dismissed) are equal width blocks side by side; the chosen one fills solid.
+
+### 6.2 Inputs
+- Solid filled background (`--control`), no border box, 44–48px tall.
+- Optional 2px solid bottom bar in grey; on focus the field turns to the page colour with a 2px ink outline (the focus rule).
+- Label above the field in bold 14px, Title Case.
+
+### 6.3 Badges and chips
+- Rectangular, 0px corners, 12–13px bold text, Title Case, 5px by 11px padding.
+- Same two styles as buttons: **solid** for the strong state (High = solid red, Reviewed = solid ink, count = solid accent) and **bold outline with transparent fill** for weaker states (Pending, Medium, Low).
+- Neutral tags ("In Progress") are a solid grey fill with muted text.
+- Badges in the same column or list are the same width (`min-width`), so they line up.
+
+### 6.4 Status edges
+Show the state of a row with a solid bar on its left edge instead of colouring the whole thing: `border-left: 4px solid var(--ok | --warn | --error | --accent)` (or `box-shadow: inset 4px 0 0 ...`). Tabs use a 3px bar on the bottom (or top) of the current one.
+
+### 6.5 Timelines and spines
+A 2px vertical line with **square** dots (12px). Colour the dot by outcome (red for failure, ink for success). Rows beside it are fixed-column grids. Mobile journeys use the bigger spine described in 5.2.
+
+### 6.6 Stats and scores
+- No tile boxes: each stat stands on the open page. Small label on top, a huge number in the display font and accent colour, a muted sub-line below.
+- Score colours come from tiers set by a data attribute: `[data-tier=low|mid|high] { --tier: ... }`, and children read `var(--tier)`.
+- Values that don't count (N/A) switch to the muted colour.
+- Stats in a row sit in equal-width columns with a wide gap.
+
+### 6.7 Info icons and pop-ups (for information dense screens)
+
+When a screen has a lot to say, keep the main view short and put the extra detail one tap away.
+
+- Show only what's needed to act: the status, the key number, the main action.
+- Put explanations, definitions, technical details, "why is this here", and secondary data behind a small **info button** placed right next to the thing it explains (a row, a heading, a field, a badge).
+- The info button is a square solid tile (36–40px, `--wash` or `--card` fill, accent coloured `?` or `i` line icon) with an `aria-label` that names what it explains ("About Order #1048").
+- **Desktop**: a short note (one or two lines) can show on hover and keyboard focus as a solid tooltip block (ink fill, page-colour text, 0px corners, no shadow). Anything longer opens on click.
+- **Mobile**: tap opens a pop-up: a native `<dialog>` that rises from the bottom as a sheet on phones and sits centred on wider screens (`margin: auto auto 0`, then `margin: auto` from 768px), max height 85dvh, scrolls inside.
+- The pop-up is a solid block: a Title Case heading matching the button's label, a square close button top-right, then the content in plain sentences, lists or a small detail table. Escape and the close button both close it; page scroll is locked while it's open.
+- Never hide anything the user needs to complete the main task behind an info button.
+
+### 6.8 Empty and placeholder art
+Never leave a blank grey box. Draw a simple themed placeholder with solid shapes (for example, a film-strip frame for a missing poster, with the title as a faint watermark in a slightly lighter solid colour).
+
+---
+
+## 7. Icons and illustration
+
+- **Icons**: thin line icons, 20px, `stroke-width: 1.8`, `stroke-linecap: square`, `stroke-linejoin: miter`, colour `currentColor`. Square ends match the square corners.
+- **Logo mark**: a square tile with a simple symbol (a letter with a tick, a magnifier over a bar chart). Brand name in the body font, sometimes with its second word in the accent colour.
+- **Illustrations**: flat geometric scenes made of solid rectangles and circles, using only the product's palette (2–4 tones), no outlines, no gradients, no textures, no faces. Examples: a vehicle in front of a building, a code window with a tick, a bar chart under a magnifier with one accent bar.
+- Illustrations sit on a solid colour band that runs edge to edge, or fill half of a split screen. Never in a small boxed card.
+
+### 7.1 Making icons and artwork
+
+Every icon, illustration and logo must be made in the product's own palette: the colours the user gave, or the ones you picked in section 3. Never ship artwork in someone else's colours.
+
+**Where artwork is needed:** the logo mark, the welcome or sign-in screen, empty states, missing images, category or rating icons, and the illustration band on a landing page. Don't add art just to fill space.
+
+**Pick the tool in this order:**
+
+1. **SVG you write yourself** for anything geometric: icons, logo marks, simple scenes, charts, placeholders. This is the default.
+   - Write it inline or as a small `.svg` file with a `viewBox` and no fixed width or height.
+   - Colour it with the palette: `fill="currentColor"` or `fill="var(--accent)"` / `var(--ink)` / `var(--wash)`, so it follows the theme. If the SVG must stand alone (an `<img>` or a file), use the exact hex values of the palette.
+   - Only solid fills: no gradients, filters, blur, drop shadows or opacity.
+   - Square line caps and mitred joins, to match the square corners.
+   - Give meaningful art a `<title>` or `aria-label`; mark decorative art `aria-hidden="true"`.
+2. **An image generation skill or tool, if you have one**, for artwork that's too detailed to draw by hand: a rich scene, a set of themed badge icons, a textured emblem.
+   - Put the exact hex values in the prompt, and say: flat vector style, solid colour fills only, no gradients, no shadows, no glow, no outlines, no text, square composition, plain solid background in `<hex>` (or transparent).
+   - Make a set in one go or with the same prompt wording, so every icon in the set has the same style, size and padding.
+   - Check the result before using it: colours must match the palette, nothing glows or fades, nothing has rounded-glossy "app icon" styling. If it doesn't match, regenerate or redraw it as SVG.
+   - Save as `.webp` (or `.png` if transparency is needed), cropped square, at 2× the size it's shown, in an `icons/` or `img/` folder.
+3. **An icon library** (Lucide, Tabler, Phosphor and similar), only if neither of the above is available. Restyle it to match: stroke 1.8, square caps, mitred joins, `currentColor`. Don't mix two libraries on one screen.
+
+**Never:** emoji as icons, clip art, stock photos with their own colour grading, icons from different sets side by side, a grey box or broken image where artwork should be.
+
+---
+
+## 8. Motion
+
+Subtle and quick. Motion explains a change; it never decorates.
+- Entry: fade and rise 8px, 0.2s, easing `cubic-bezier(.22, 1, .36, 1)`.
+- Button fills change in 0.14s.
+- Bars grow from 0 width when they appear.
+- Bottom sheets slide up 28px and fade in.
+- A live element (a status dot, an active vehicle) may blink its opacity or drift 2px. No glowing rings.
+- Reveals in sequence use a per-item delay through a CSS variable (`--d`).
+- Every animation is switched off under `prefers-reduced-motion`.
+
+---
+
+## 9. Words on screen
+
+- Short, plain labels in Title Case. Buttons say the action: "Save Decision", "Send Invite", "Start Shift".
+- Explain *why* with a heading and a sentence: "Why This Alert Fired" followed by one plain sentence.
+- Use real looking sample data (`emp-0042`, `198.51.100.7`, `Route 2 (Demo)`), never "Lorem ipsum" or "John Doe".
+
+---
+
+## 10. Before you finish, check
+
+- [ ] No rounded corners anywhere (search the CSS for `radius`).
+- [ ] No shadows, glows, gradients, blur or transparency (search for `shadow`, `gradient`, `blur`, `rgba`, `opacity`).
+- [ ] Every button is either solid or bold-outlined with a transparent fill, never both.
+- [ ] No button text wraps or is cut off, at 375px and at 1440px.
+- [ ] Buttons, badges and stats in the same group are the same size.
+- [ ] Headings, buttons, tabs, labels and badges are in Title Case; only explanatory sentences are not.
+- [ ] Spacing is even: same kind of gap, same size, everywhere.
+- [ ] Only one accent colour, used only for actions, selection and key numbers.
+- [ ] No cards or boxed panels: groups are made by space, alignment and headings, with at most one focus block on the screen.
+- [ ] Space between groups is clearly bigger than space inside a group.
+- [ ] Dense screens keep extra detail behind info buttons; nothing needed for the main task is hidden.
+- [ ] Numbers are tabular, IDs are monospace.
+- [ ] Focus outlines are visible; reduced motion is respected.
+- [ ] Every icon, illustration and logo uses only the product's palette, in solid colours (SVG first, image generation for detailed art).
+- [ ] No emoji, no purple-on-white SaaS look.
+
+---
+
+## 11. Golden rules
+
+These win over anything else in this file.
+
+1. No fixed palette. Each product chooses its own colours within the roles in section 3.
+2. The result must be clean and evenly spaced.
+3. Button text never breaks onto two lines. If it would, fix the label or the layout. Buttons in a group are never different lengths.
+4. Flat and bold, with sharp corners. Everything is a solid colour. No glows.
+5. Buttons are either solid colour with no outline, or a bold outline with a transparent fill. Never an outline plus a solid colour.
+6. On information dense screens, hide extra detail behind info icons that show it on hover or in a pop-up.
+7. Headings, main text labels and all button text are in Title Case.
+8. Use white space as much as possible instead of containers. Don't put content inside cards or boxes; create the distinction with space.
+9. Make icons and artwork to match the chosen palette: write SVGs where needed, and use an image generation skill if one is available for detailed art.
