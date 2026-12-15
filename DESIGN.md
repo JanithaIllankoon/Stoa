@@ -21,7 +21,7 @@ If a screen could pass as a generic SaaS template (a grid of rounded white cards
 ## 2. Hard rules (never break these)
 
 1. **0px corners everywhere.** Put `* { border-radius: 0; }` in the base styles. No pills, no rounded buttons, no rounded avatars, no rounded inputs. Avatars are squares with initials.
-2. **Solid colour only.** Every surface, button, badge and icon tile is one flat colour. No gradients, no glassy blur (`backdrop-filter`), no semi-transparent panels, no textures. The only exception is the dimmed backdrop behind an open dialog.
+2. **Solid colour only.** Every surface, button, badge and icon tile is one flat colour. No gradients, no glassy blur (`backdrop-filter`), no semi-transparent panels, no textures. The only exceptions are the dimmed backdrop behind an open dialog and photos of real things (section 7.2).
 3. **No shadows and no glows.** No `box-shadow` for elevation, no coloured glow rings, no pulsing halos, no text shadows. An `inset` box-shadow is allowed only as a solid edge bar (section 6.4).
 4. **White space, not containers.** Don't put content in cards, boxes or panels. Separate sections and groups with space, alignment and headings (section 5.1). Never draw a border around a group of content. Hairline `1px` lines are only for table rows, a header underline, or a divider in a sidebar.
 5. **Buttons are either solid or outlined, never both** (section 6.1).
@@ -276,14 +276,33 @@ Every icon, illustration and logo must be made in the product's own palette: the
    - Only solid fills: no gradients, filters, blur, drop shadows or opacity.
    - Square line caps and mitred joins, to match the square corners.
    - Give meaningful art a `<title>` or `aria-label`; mark decorative art `aria-hidden="true"`.
-2. **An image generation skill or tool, if you have one**, for artwork that's too detailed to draw by hand: a rich scene, a set of themed badge icons, a textured emblem.
+2. **An image generation skill or tool, if you have one**, for artwork that's too detailed to draw by hand: a rich scene, a set of themed badge icons, a detailed emblem.
    - Put the exact hex values in the prompt, and say: flat vector style, solid colour fills only, no gradients, no shadows, no glow, no outlines, no text, square composition, plain solid background in `<hex>` (or transparent).
    - Make a set in one go or with the same prompt wording, so every icon in the set has the same style, size and padding.
    - Check the result before using it: colours must match the palette, nothing glows or fades, nothing has rounded-glossy "app icon" styling. If it doesn't match, regenerate or redraw it as SVG.
    - Save as `.webp` (or `.png` if transparency is needed), cropped square, at 2× the size it's shown, in an `icons/` or `img/` folder.
 3. **An icon library** (Lucide, Tabler, Phosphor and similar), only if neither of the above is available. Restyle it to match: stroke 1.8, square caps, mitred joins, `currentColor`. Don't mix two libraries on one screen.
 
-**Never:** emoji as icons, clip art, stock photos with their own colour grading, icons from different sets side by side, a grey box or broken image where artwork should be.
+**Never:** emoji as icons, clip art, decorative stock photos used for mood, icons from different sets side by side, a grey box or broken image where artwork should be.
+
+### 7.2 Photos of real things
+
+Photos are allowed when the content is something real that people need to see: products for sale, food, rooms and places, property, people (a team, an author), news events. Everything else (brand mood, "hero image of a port for a freight company", abstract concepts) stays a flat illustration (7.1).
+
+**Where the photo comes from, in this order:**
+1. Photos the user supplied.
+2. An image generation skill or tool, if you have one: realistic, natural light, plain uncluttered background, and tones that sit well with the palette. Generate a set with the same prompt wording so it looks consistent.
+3. If neither is available, a solid `--control` block of the right shape with a centred line icon of the subject. Never a broken image, a random stock link or a grey box with "Image" written on it.
+
+**How photos look:**
+- 0px corners, no border, no frame, no drop shadow, no rounded "polaroid" styling.
+- Either full width (edge to edge) or exactly the width of their grid column.
+- One aspect ratio per set (all products 1:1 or 4:5, all rooms 3:2), with `object-fit: cover`.
+- One calm, consistent colour treatment across a set. Optionally make them two-colour (duotone) with the palette: a greyscale photo on a solid ink or accent block, `filter: grayscale(1); mix-blend-mode: multiply;`.
+- No text over photos and no gradient scrims. If text must sit on a photo, put it on a solid ink block.
+- Captions, if needed, sit under the photo in plain muted text, sentence case. No spaced capitals, no monospace coordinates.
+- Product and gallery grids have no cards: photo, then name and price as plain text under it, with white space between items.
+- Always set `alt` text, `width` and `height`, and `loading="lazy"` below the fold. Save as `.webp`.
 
 ---
 
@@ -327,6 +346,7 @@ Subtle and quick. Motion explains a change; it never decorates.
 - [ ] Numbers are tabular, IDs are monospace.
 - [ ] Focus outlines are visible; reduced motion is respected.
 - [ ] Every icon, illustration and logo uses only the product's palette, in solid colours (SVG first, image generation for detailed art).
+- [ ] Photos appear only for real things (products, food, places, people, news), with square corners, one ratio per set and no text over them.
 - [ ] No emoji, no purple-on-white SaaS look.
 
 ---
@@ -343,7 +363,7 @@ These win over anything else in this file.
 6. On information dense screens, hide extra detail behind info icons that show it on hover or in a pop-up.
 7. Headings, main text labels and all button text are in Title Case. Units, abbreviations and codes keep their normal form (15 min, kg, ETA).
 8. Use white space as much as possible instead of containers. Don't put content inside cards or boxes; create the distinction with space.
-9. Make icons and artwork to match the chosen palette: write SVGs where needed, and use an image generation skill if one is available for detailed art.
+9. Make icons and artwork to match the chosen palette: write SVGs where needed, and use an image generation skill if one is available for detailed art. Real-world photos are allowed only for real things people need to see, such as products, food, places, people and news.
 10. No eyebrows (kickers): no small labels above headings like "02 / Pricing Plans", and no decorative uppercase text anywhere.
 11. To highlight words in a heading, use a comic-style marker line under them or just change their colour. Never italics, a second font, a different weight or gradient text.
 12. Hide all scrollbars, including the main page scrollbar on websites. Scrolling itself must still work.
