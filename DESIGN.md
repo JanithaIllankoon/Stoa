@@ -29,7 +29,12 @@ If a screen could pass as a generic SaaS template (a grid of rounded white cards
 7. **Title Case** for headings, labels, buttons, tabs, badges and navigation (section 4.1).
 8. **One accent colour per product**, plus neutrals, plus status colours (ok, warn, error) used only for status.
 9. **Even spacing.** Use a small set of spacing values and repeat them. The same kind of gap is the same size everywhere on the screen.
-10. **Hide scrollbars**: `* { scrollbar-width: none; } *::-webkit-scrollbar { display: none; }`. Scrolling still works.
+10. **Hide every scrollbar**, including the main page scrollbar of a website, sidebars, tables, dialogs and any other scrolling area, in every browser. Scrolling still works by wheel, trackpad, touch and keyboard.
+    ```css
+    html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+    ```
+    Never use `overflow: hidden` to hide a scrollbar: it stops scrolling. If people might not realise an area scrolls sideways, let the next item peek in at the edge.
 11. **Tabular numbers** for anything that counts, times, scores or IDs: `font-variant-numeric: tabular-nums`.
 12. **No emoji in the UI.** Use drawn line icons (section 7).
 13. **Visible focus**: a solid 2–3px outline in the accent or ink colour on `:focus-visible`. Never remove it. (This is for keyboard users and is the one place an outline appears on a solid element.)
@@ -316,6 +321,7 @@ Subtle and quick. Motion explains a change; it never decorates.
 - [ ] No cards or boxed panels: groups are made by space, alignment and headings, with at most one focus block on the screen.
 - [ ] Space between groups is clearly bigger than space inside a group.
 - [ ] Dense screens keep extra detail behind info buttons; nothing needed for the main task is hidden.
+- [ ] No scrollbar shows anywhere, including the page itself, and everything still scrolls.
 - [ ] Numbers are tabular, IDs are monospace.
 - [ ] Focus outlines are visible; reduced motion is respected.
 - [ ] Every icon, illustration and logo uses only the product's palette, in solid colours (SVG first, image generation for detailed art).
@@ -338,3 +344,4 @@ These win over anything else in this file.
 9. Make icons and artwork to match the chosen palette: write SVGs where needed, and use an image generation skill if one is available for detailed art.
 10. No eyebrows (kickers): no small labels above headings like "02 / Pricing Plans", and no decorative uppercase text anywhere.
 11. To highlight words in a heading, use a comic-style marker line under them or just change their colour. Never italics, a second font, a different weight or gradient text.
+12. Hide all scrollbars, including the main page scrollbar on websites. Scrolling itself must still work.
