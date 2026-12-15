@@ -77,3 +77,7 @@ The guide works for web, mobile web, desktop and native apps, in light or dark t
 ## Banner
 
 The banner is available as an animated [SVG](assets/stoa-banner.svg) and a [GIF](assets/stoa-banner.gif).
+
+## License
+
+Stoa is released under the [MIT License](LICENSE). Use it, change it and share it freely.
