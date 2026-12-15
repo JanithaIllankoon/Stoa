@@ -26,6 +26,8 @@ The same prompt, given to an AI agent twice in fresh sessions: once on its own, 
 
 ### A Marketing Site
 
+Both versions built by **Gemini 4 Neon** (Extra High) in Antigravity.
+
 <p align="center">
   <img src="assets/stoa-before-after.gif" alt="A freight company website built from a plain prompt, compared section by section with the same site built following Stoa" width="100%">
 </p>
@@ -40,6 +42,8 @@ Build a single-file HTML desktop website for Tidewell, a small freight shipping 
 </details>
 
 ### A Busy Dashboard
+
+Both versions built by **GPT 6.3 Astra** (High effort) in Codex.
 
 <p align="center">
   <img src="assets/stoa-before-after-dashboard.gif" alt="A hospital emergency department dashboard built from a plain prompt, compared with the same dashboard built following Stoa" width="100%">
