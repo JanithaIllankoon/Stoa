@@ -88,6 +88,30 @@ Capitalise The First Letter Of Every Word, small words included, in:
 
 Plain sentence case is kept only for running sentences that explain something: paragraph text, the body of an info pop-up, help text under a field, error explanations. Type the words in Title Case in the source; don't rely on `text-transform: capitalize`, which gets words like "can't" and IDs wrong.
 
+### 4.2 Highlighting words in a heading
+
+Many agents split a hero headline into a bold first line and a second line in italics, a serif font, a gradient or a lighter weight ("Ship Freight / *without the guesswork*"). Don't. The whole heading keeps one font, one weight and one style.
+
+To make a few words stand out, use one of these two, and nothing else:
+
+1. **Marker line**: a thick, slightly tilted solid bar under the words, like a highlighter stroke in a comic. It's one solid colour (the accent or its wash), sharp corners, and sits just under the words, touching the bottom of the letters.
+   ```css
+   .mark { position: relative; z-index: 0; white-space: nowrap; }
+   .mark::after {
+     content: ""; position: absolute; z-index: -1;
+     left: -0.06em; right: -0.06em; bottom: 0.04em; height: 0.3em;
+     background: var(--accent);
+     transform: rotate(-1.2deg) skewX(-10deg);
+   }
+   ```
+   If the accent is too dark to read text over, use `--wash` for the bar, or move it fully under the baseline (`bottom: -0.12em; height: 0.16em`).
+2. **Colour only**: set the words in the accent colour. Same font, weight, size and style as the rest of the heading.
+
+Rules:
+- Highlight at most one short phrase (1–4 words), and only in the main hero heading of a page. Other headings stay plain.
+- Never italics, a second font, gradient text, outlined text, a lighter or heavier weight, a text shadow, or a different size for the highlighted words.
+- The marker bar may grow in from left to right (0.4s) when the heading appears, but it never loops.
+
 ---
 
 ## 5. Spacing and layout
@@ -286,6 +310,7 @@ Subtle and quick. Motion explains a change; it never decorates.
 - [ ] Buttons, badges and stats in the same group are the same size.
 - [ ] Headings, buttons, tabs, labels and badges are in Title Case; only explanatory sentences are not.
 - [ ] No eyebrows: nothing small, numbered, uppercase or monospace sits above a heading.
+- [ ] Headings use one font, weight and style; any highlight is a marker line or a colour change on one short phrase.
 - [ ] Spacing is even: same kind of gap, same size, everywhere.
 - [ ] Only one accent colour, used only for actions, selection and key numbers.
 - [ ] No cards or boxed panels: groups are made by space, alignment and headings, with at most one focus block on the screen.
@@ -312,3 +337,4 @@ These win over anything else in this file.
 8. Use white space as much as possible instead of containers. Don't put content inside cards or boxes; create the distinction with space.
 9. Make icons and artwork to match the chosen palette: write SVGs where needed, and use an image generation skill if one is available for detailed art.
 10. No eyebrows (kickers): no small labels above headings like "02 / Pricing Plans", and no decorative uppercase text anywhere.
+11. To highlight words in a heading, use a comic-style marker line under them or just change their colour. Never italics, a second font, a different weight or gradient text.
