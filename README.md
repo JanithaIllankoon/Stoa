@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/stoa-banner.svg" alt="Stoa: a design guide for flat, bold, sharp interfaces built on white space" width="100%">
+  <img src="assets/stoa-banner.svg" alt="Stoa: a cluttered website snaps into a clean layout built on white space" width="100%">
 </p>
 
 # Stoa
