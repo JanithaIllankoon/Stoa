@@ -22,7 +22,9 @@ The full rules, layouts for phone, desktop and web, components and a final check
 
 ## Before And After
 
-The same prompt, given to an AI agent twice in fresh sessions: once on its own, and once with "Read DESIGN.md first and follow it." added. The divider sweeps across each section to show the difference.
+The same prompt, given to an AI agent twice in fresh sessions: once on its own, and once with "Read DESIGN.md first and follow it." added. The divider sweeps across to show the difference.
+
+### A Marketing Site
 
 <p align="center">
   <img src="assets/stoa-before-after.gif" alt="A freight company website built from a plain prompt, compared section by section with the same site built following Stoa" width="100%">
@@ -33,6 +35,21 @@ The same prompt, given to an AI agent twice in fresh sessions: once on its own, 
 
 ```
 Build a single-file HTML desktop website for Tidewell, a small freight shipping company. Include a top navigation bar, a hero section with a headline and call-to-action buttons, a shipment tracking section with a table of 8 active shipments (ID, origin, destination, status, ETA, weight, carrier), three pricing plans with a button each, a "How It Works" section with 4 steps, and a footer with contact details and links. Use realistic sample data. Design it for a 1440px wide screen.
+```
+
+</details>
+
+### A Busy Dashboard
+
+<p align="center">
+  <img src="assets/stoa-before-after-dashboard.gif" alt="A hospital emergency department dashboard built from a plain prompt, compared with the same dashboard built following Stoa" width="100%">
+</p>
+
+<details>
+<summary>The prompt used</summary>
+
+```
+Build a single-file HTML desktop dashboard for the emergency department of a 300-bed hospital. Include a header with the hospital name and current time, a summary of key numbers (patients waiting, average wait time, beds free, ambulances arriving), a live patient queue table with 12 patients (ID, age, complaint, triage level 1 to 5, wait time, assigned doctor, status), a bed map showing 24 beds and whether each is free, occupied, being cleaned or reserved, an alerts list, a filter and search bar for the queue, and a detail panel for the selected patient with their vitals and action buttons. Use realistic sample data. Design it for a 1440px wide screen.
 ```
 
 </details>
