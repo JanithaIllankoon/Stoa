@@ -69,7 +69,9 @@ Rules:
 - **Display font** (headings, big numbers): bold. Either the body font at weight 600–700 (calmer) or a heavy grotesk at 800–900 such as Archivo Black or Arial Black (louder). Choose per product.
 - **Tight tracking on big type**: headings use negative letter spacing, around `-0.025em` for 600 weight and `-0.04em` to `-0.065em` for black weights. Line height 0.95–1.2.
 - **Fluid sizes** with `clamp()`: h1 `clamp(43px, 7.4vw, 82px)` for posters, about 39–46px for app pages; h2 `clamp(22px, 3vw, 30px)`.
-- **Eyebrow labels** (small text above a heading, field labels in detail lists): 12–13px, weight 500–700, muted colour, Title Case ("Right Now", "Next Step"). Small uppercase with wide letter spacing is allowed only for table column headers and sidebar group names.
+- **No eyebrows.** Don't put a small label above a heading: no "02 / Pricing Plans", no "Features", no "Why Us", no numbered section tags, no tiny uppercase, spaced-out or monospace captions. These are also called kickers or overlines, and they are a common tell of AI-made pages. The heading says what the section is on its own; if it can't, rewrite the heading.
+- **No decorative uppercase.** Don't set text in ALL CAPS with wide letter spacing anywhere, table headers included. Use bold Title Case instead.
+- Labels that do a job stay: form field labels, table column headers, the label of a stat, a label in a detail list. They sit next to or under what they name, in plain bold or muted text.
 - **Monospace** (`ui-monospace, Cascadia Mono, Consolas`) for IDs, hashes, IP addresses, codes. Slightly smaller (13–14px) and muted when secondary.
 - **Muted secondary text** at 13–14px sits right under a title.
 - Use `text-wrap: balance` on headings.
@@ -81,7 +83,7 @@ Capitalise The First Letter Of Every Word, small words included, in:
 - headings and page titles ("Choose Your Workspace", "Evidence Timeline")
 - buttons ("Save Changes", "Send Invite", "Can't Find It? Search All Files")
 - tabs, navigation items, badges, chips and tags ("Alert Queue", "In Progress", "No Active Alerts")
-- eyebrows, field labels and subtitles ("Track Every Order From Start To Finish")
+- field labels and subtitles ("Track Every Order From Start To Finish")
 - dialog and pop-up titles
 
 Plain sentence case is kept only for running sentences that explain something: paragraph text, the body of an info pop-up, help text under a field, error explanations. Type the words in Title Case in the source; don't rely on `text-transform: capitalize`, which gets words like "can't" and IDs wrong.
@@ -104,7 +106,7 @@ Content sits directly on the page. Space does the job that cards, boxes and pane
 How to group without containers:
 - **Proximity**: items that belong together sit close; groups sit far apart. Space between groups must be clearly bigger than space inside a group, at least 2–3 times. A good ladder: 4–8px between a label and its value, 16–24px between items in a group, 40–64px between groups, 64–96px between page sections (about two thirds of that on phones).
 - **One left edge**: everything in a column starts on the same line. Alignment is what makes a box unnecessary.
-- **Headings as dividers**: a bold heading (with an optional muted eyebrow above it) opens each section. The space above a heading is about twice the space below it, so the heading belongs to what follows.
+- **Headings as dividers**: a bold heading, with nothing above it, opens each section. The space above a heading is about twice the space below it, so the heading belongs to what follows.
 - **Type weight and size** carry the hierarchy: bold for names and values, muted for labels and meta, big for the one number that matters.
 - **Columns**: on desktop, put related groups side by side in a grid with a wide gap (40px+) instead of boxing each one.
 - **Hairlines** (1px `--line`) only where a long list or table needs row separation. Never around a group.
@@ -131,11 +133,11 @@ If you're about to wrap something in a box, first try more space above and below
 
 ### 5.3 Desktop layout
 
-- **Solid ink sidebar** about 240px wide: logo at top, a small label for the section, nav items 52px tall; the current item is inverted (white block, ink text) with a count on the right. The signed-in user (square initials avatar, name, role) and "Sign Out" sit at the bottom.
+- **Solid ink sidebar** about 240px wide: logo at top, then nav items 52px tall; the current item is inverted (white block, ink text) with a count on the right. The signed-in user (square initials avatar, name, role) and "Sign Out" sit at the bottom.
 - Main column: a thin top line with the back link on the left and date / timezone on the right, then a 1px rule.
 - Big heading with status badges inline next to it, then a muted metadata line.
 - **Two-column split** for detail pages: evidence on the left (about 62%), the decision on the right, separated by a wide gap (40px+), both on the open page. Explanations like "Why This Alert Fired" are a heading and a sentence, not a grey box.
-- Tables: header row on a solid `--card` fill with small labels, rows separated by 1px lines, row hover is a very light solid fill. No zebra stripes, no box around the table.
+- Tables: header row on a solid `--card` fill with bold Title Case column names, rows separated by 1px lines, row hover is a very light solid fill. No zebra stripes, no box around the table.
 - Detail lists (`dl`): muted label on the left, bold value on the right.
 
 ### 5.4 Websites and landing pages
@@ -146,7 +148,7 @@ If you're about to wrap something in a box, first try more space above and below
 
 ### 5.5 Split screen (sign-in, welcome, empty states)
 
-- Left half: solid ink block with the logo top-left, one large flat illustration in the middle, a small label bottom-left ("Employee Portal").
+- Left half: solid ink block with the logo top-left, one large flat illustration in the middle.
 - Right half: plain page colour, a huge bold heading, one muted sentence, then the form or the single action.
 - On mobile the illustration half collapses to a short band on top, or disappears.
 
@@ -172,7 +174,7 @@ Shape and size:
 
 **One line, always.** Button text must never wrap to a second line and must never be cut off with "…".
 - Set `white-space: nowrap` on every button.
-- If a label doesn't fit, fix the label: shorten it to the verb and object ("Search Files" instead of "Can't Find It? Search All Files"), move the extra words into an eyebrow above the button or into an info pop-up, or stack the group vertically.
+- If a label doesn't fit, fix the label: shorten it to the verb and object ("Search Files" instead of "Can't Find It? Search All Files"), move the extra words into a sentence near the button or into an info pop-up, or stack the group vertically.
 - Don't shrink the font to make it fit.
 - Check every button at 375px wide, and in every language the app supports.
 
@@ -200,7 +202,7 @@ Show the state of a row with a solid bar on its left edge instead of colouring t
 A 2px vertical line with **square** dots (12px). Colour the dot by outcome (red for failure, ink for success). Rows beside it are fixed-column grids. Mobile journeys use the bigger spine described in 5.2.
 
 ### 6.6 Stats and scores
-- No tile boxes: each stat stands on the open page. Small label on top, a huge number in the display font and accent colour, a muted sub-line below.
+- No tile boxes: each stat stands on the open page. A huge number in the display font and accent colour, with its label in plain muted text right under it.
 - Score colours come from tiers set by a data attribute: `[data-tier=low|mid|high] { --tier: ... }`, and children read `var(--tier)`.
 - Values that don't count (N/A) switch to the muted colour.
 - Stats in a row sit in equal-width columns with a wide gap.
@@ -283,6 +285,7 @@ Subtle and quick. Motion explains a change; it never decorates.
 - [ ] No button text wraps or is cut off, at 375px and at 1440px.
 - [ ] Buttons, badges and stats in the same group are the same size.
 - [ ] Headings, buttons, tabs, labels and badges are in Title Case; only explanatory sentences are not.
+- [ ] No eyebrows: nothing small, numbered, uppercase or monospace sits above a heading.
 - [ ] Spacing is even: same kind of gap, same size, everywhere.
 - [ ] Only one accent colour, used only for actions, selection and key numbers.
 - [ ] No cards or boxed panels: groups are made by space, alignment and headings, with at most one focus block on the screen.
@@ -308,3 +311,4 @@ These win over anything else in this file.
 7. Headings, main text labels and all button text are in Title Case.
 8. Use white space as much as possible instead of containers. Don't put content inside cards or boxes; create the distinction with space.
 9. Make icons and artwork to match the chosen palette: write SVGs where needed, and use an image generation skill if one is available for detailed art.
+10. No eyebrows (kickers): no small labels above headings like "02 / Pricing Plans", and no decorative uppercase text anywhere.
