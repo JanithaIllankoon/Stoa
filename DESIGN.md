@@ -12,7 +12,7 @@ The style works for light and dark themes, phone apps, desktop consoles and webs
 
 **Clean, evenly spaced, flat and bold. Sharp corners. White space instead of containers.**
 
-Every screen should look like it was printed: content sits straight on the page, grouped by space, alignment and bold headings, not boxed into cards. Square corners, no shadows, no glows, no gradients, no see-through layers. Anything that does have a fill is one solid colour. One accent colour does all the pointing. Bold type does the heavy lifting.
+Content sits straight on the page, grouped by space, alignment and bold headings. Use sharp corners and solid fills throughout the UI, with fully rounded pills for status labels. Keep existing logos intact, including any glow in the artwork. One accent colour guides the eye. Bold type does the heavy lifting. Animations and transitions are welcome.
 
 If a screen could pass as a generic SaaS template (a grid of rounded white cards on a grey page, soft shadows, a gradient button, glassy blur, emoji in headings), it is wrong.
 
@@ -20,9 +20,9 @@ If a screen could pass as a generic SaaS template (a grid of rounded white cards
 
 ## 2. Hard rules (never break these)
 
-1. **0px corners everywhere.** Put `* { border-radius: 0; }` in the base styles. No pills, no rounded buttons, no rounded avatars, no rounded inputs. Avatars are squares with initials.
-2. **Solid colour only.** Every surface, button, badge and icon tile is one flat colour. No gradients, no glassy blur (`backdrop-filter`), no semi-transparent panels, no textures. The only exceptions are the dimmed backdrop behind an open dialog and photos of real things (section 7.2).
-3. **No shadows and no glows.** No `box-shadow` for elevation, no coloured glow rings, no pulsing halos, no text shadows. An `inset` box-shadow is allowed only as a solid edge bar (section 6.4).
+1. **0px corners by default.** Keep buttons, inputs, chips and initials avatars square. Status labels are the exception. Always use equal-sized, fully rounded solid pills with a leading circular dot and visible text (section 6.3). Avoid a global radius reset that would flatten them.
+2. **Solid colour only.** Every surface, button, badge and icon tile is one flat colour. No gradients, glassy blur (`backdrop-filter`), semi-transparent panels or textures. Exceptions include existing logos (section 7), the dimmed backdrop behind a dialog and photos of real things (section 7.2).
+3. **Keep existing logos intact.** Never redraw or replace a logo to satisfy the UI rules. Keep effects built into the asset. Remove any added glow from the surrounding UI. Avoid shadows, glow rings and halos on UI elements. An `inset` box-shadow is allowed only as a solid edge bar (section 6.4).
 4. **White space, not containers.** Don't put content in cards, boxes or panels. Separate sections and groups with space, alignment and headings (section 5.1). Never draw a border around a group of content. Hairline `1px` lines are only for table rows, a header underline, or a divider in a sidebar.
 5. **Buttons are either solid or outlined, never both** (section 6.1).
 6. **Button text stays on one line, and buttons in a group are the same size** (section 6.1).
@@ -38,7 +38,7 @@ If a screen could pass as a generic SaaS template (a grid of rounded white cards
 11. **Tabular numbers** for anything that counts, times, scores or IDs: `font-variant-numeric: tabular-nums`.
 12. **No emoji in the UI.** Use drawn line icons (section 7).
 13. **Visible focus**: a solid 2–3px outline in the accent or ink colour on `:focus-visible`. Never remove it. (This is for keyboard users and is the one place an outline appears on a solid element.)
-14. **Respect `prefers-reduced-motion`**: turn every animation off and show the final state.
+14. **Animations and transitions are welcome.** When `prefers-reduced-motion: reduce` is active, skip both and show the final state immediately.
 
 ---
 
@@ -60,7 +60,7 @@ No fixed palette. Pick a light or dark theme and one accent that suits the produ
 | `--ok` / `--warn` / `--error` | Status | Deep, readable green, amber and red, each with a pale wash for an alert band |
 
 Rules:
-- The accent is used for: the primary action, the selected state, the key number, and the brand word. Nothing else.
+- Reserve the UI accent for the primary action, the selected state and the key number. Existing logos and wordmarks keep their original colours.
 - Status colours appear only where a status is shown.
 - Text on a wash uses the strong version of the same colour.
 - A large solid block of ink (a dark sidebar, a full-width dark band, a dark half of a split screen) is a good way to create hierarchy. Use it once per screen at most.
@@ -155,9 +155,9 @@ If you're about to wrap something in a box, first try more space above and below
 
 ### 5.2 Mobile layout
 
-- Top bar: square logo mark plus product name on the left, square icon buttons on the right (language, help).
+- Top bar: original logo on the left, with the product name if needed, and square icon buttons on the right (language, help).
 - Identity strip under it: who is using the app, their role in muted text, then square action blocks.
-- Status line: an icon and a short status ("No Active Alerts") on the open page, with its action on the right. It only becomes a solid full-width band when something needs attention.
+- Status line: a status pill ("No Active Alerts") on the left and its action on the right. Keep the pill even when the row becomes a full-width alert band.
 - Main content follows a **vertical spine**: a thin coloured line down the left with square nodes for each step. The content of each step sits on the page beside its node, with no box. The current step gets a solid accent node, a bigger heading and its actions; past steps are solid squares; future steps are pale squares with muted text. The current step may be the screen's one focus block (5.1) if it still doesn't stand out.
 - Lists inside a step (people, places, items) are plain rows separated by space or a hairline, not white boxes.
 - Primary action is a **full-width solid button** near the thumb. Secondary actions sit in a row of **equal width** blocks under it.
@@ -168,7 +168,7 @@ If you're about to wrap something in a box, first try more space above and below
 
 - **Solid ink sidebar** about 240px wide: logo at top, then nav items 52px tall; the current item is inverted (white block, ink text) with a count on the right. The signed-in user (square initials avatar, name, role) and "Sign Out" sit at the bottom.
 - Main column: a thin top line with the back link on the left and date / timezone on the right, then a 1px rule.
-- Big heading with status badges inline next to it, then a muted metadata line.
+- Big heading with status pills inline next to it, then a muted metadata line.
 - **Two-column split** for detail pages: evidence on the left (about 62%), the decision on the right, separated by a wide gap (40px+), both on the open page. Explanations like "Why This Alert Fired" are a heading and a sentence, not a grey box.
 - Tables: header row on a solid `--card` fill with bold Title Case column names, rows separated by 1px lines, row hover is a very light solid fill. No zebra stripes, no box around the table.
 - Detail lists (`dl`): muted label on the left, bold value on the right.
@@ -222,17 +222,61 @@ Shape and size:
 - Optional 2px solid bottom bar in grey; on focus the field turns to the page colour with a 2px ink outline (the focus rule).
 - Label above the field in bold 14px, Title Case.
 
-### 6.3 Badges and chips
-- Rectangular, 0px corners, 12–13px bold text, Title Case, 5px by 11px padding.
-- Same two styles as buttons: **solid** for the strong state (High = solid red, Reviewed = solid ink, count = solid accent) and **bold outline with transparent fill** for weaker states (Pending, Medium, Low).
-- Neutral tags ("In Progress") are a solid grey fill with muted text.
-- Badges in the same column or list are the same width (`min-width`), so they line up.
+### 6.3 Status pills, badges and chips
 
-### 6.4 Status edges
-Show the state of a row with a solid bar on its left edge instead of colouring the whole thing: `border-left: 4px solid var(--ok | --warn | --error | --accent)` (or `box-shadow: inset 4px 0 0 ...`). Tabs use a 3px bar on the bottom (or top) of the current one.
+**Every status label is a pill.** This includes status bars, badges and tags that report a state or severity, such as "Online", "In Progress", "Pending", "Reviewed" or "High". Use the same treatment in tables, lists, headings and mobile layouts.
+
+- Give both ends a full semicircle (`border-radius: 9999px`). Use one **opaque, solid fill** for every state, including neutral and pending states. No border, outline, shadow, gradient or transparent background.
+- Put a small solid circle before a bold, single-line Title Case label. Both must contrast with the fill. Never show a status as plain text, a lone dot or a coloured edge.
+- Use one shared width and height per group or column. Size the group for its longest translated label, including the dot and padding. Keep the dimensions steady when the state changes. If space is tight, move the pill onto its own line.
+
+For example, set `--status-width` on the list or table and choose a readable fill and foreground for each state.
+
+```html
+<span class="status" data-state="online">Online</span>
+<span class="status" data-state="pending">Pending</span>
+<span class="status" data-state="offline">Offline</span>
+```
+
+```css
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  inline-size: var(--status-width, 9rem);
+  block-size: 2rem;
+  flex-shrink: 0;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: 9999px;
+  background: #414956;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status::before {
+  content: "";
+  inline-size: 0.55em;
+  block-size: 0.55em;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.status[data-state="online"] { background: #107047; }
+.status[data-state="pending"] { background: #965300; }
+.status[data-state="offline"] { background: #b32632; }
+```
+
+**Other badges and chips** such as counts, categories and filter controls stay rectangular with 0px corners. Use 12–13px bold Title Case text, 5px by 11px padding and either button style from section 6.1. Match sizes within a group.
+
+### 6.4 Row and tab edges
+A row may have a 4px solid left edge in the status colour as an extra cue alongside its status pill. Use a border or an inset shadow with zero blur. Tabs use a 3px bar on the bottom (or top) of the current one.
 
 ### 6.5 Timelines and spines
-A 2px vertical line with **square** dots (12px). Colour the dot by outcome (red for failure, ink for success). Rows beside it are fixed-column grids. Mobile journeys use the bigger spine described in 5.2.
+Use a 2px vertical line with 12px square nodes to mark steps. Show any outcome in a status pill beside the step. Rows beside the line are fixed-column grids. Mobile journeys use the bigger spine described in 5.2.
 
 ### 6.6 Stats and scores
 - No tile boxes: each stat stands on the open page. A huge number in the display font and accent colour, with its label in plain muted text right under it.
@@ -259,20 +303,24 @@ Never leave a blank grey box. Draw a simple themed placeholder with solid shapes
 
 ## 7. Icons and illustration
 
+**Preserve the original logo.** Check the project and user-supplied assets first. Reuse the existing logo or logo component at its original proportions. Keep its colours, shape, lettering, gradients, glow and other built-in effects, even when they differ from the UI style. Never simplify it into a plain SVG, substitute a generic icon, recolour it or crop it into a square unless the user explicitly requests a logo change.
+
+If the glow comes from a page style such as `filter: drop-shadow(...)` on the logo wrapper, remove that style only. Leave the logo file and its internal effects alone. If the glow is part of the artwork, keep it.
+
 - **Icons**: thin line icons, 20px, `stroke-width: 1.8`, `stroke-linecap: square`, `stroke-linejoin: miter`, colour `currentColor`. Square ends match the square corners.
-- **Logo mark**: a square tile with a simple symbol (a letter with a tick, a magnifier over a bar chart). Brand name in the body font, sometimes with its second word in the accent colour.
+- **New logo mark**: only when a logo is needed and none exists, use a square tile with a simple symbol and the brand name in the body font.
 - **Illustrations**: flat geometric scenes made of solid rectangles and circles, using only the product's palette (2–4 tones), no outlines, no gradients, no textures, no faces. Examples: a vehicle in front of a building, a code window with a tick, a bar chart under a magnifier with one accent bar.
 - Illustrations sit on a solid colour band that runs edge to edge, or fill half of a split screen. Never in a small boxed card.
 
-### 7.1 Making icons and artwork
+### 7.1 Making new icons and artwork
 
-Every icon, illustration and logo must be made in the product's own palette: the colours the user gave, or the ones you picked in section 3. Never ship artwork in someone else's colours.
+Use the product's palette for new artwork. The tool choices and checks below apply only to artwork you create. Existing logos are exempt.
 
-**Where artwork is needed:** the logo mark, the welcome or sign-in screen, empty states, missing images, category or rating icons, and the illustration band on a landing page. Don't add art just to fill space.
+**Where artwork is needed:** the welcome or sign-in screen, empty states, missing images, category or rating icons, and the illustration band on a landing page. Don't add art just to fill space.
 
 **Pick the tool in this order:**
 
-1. **SVG you write yourself** for anything geometric: icons, logo marks, simple scenes, charts, placeholders. This is the default.
+1. **SVG you write yourself** for anything geometric: icons, new logo marks, simple scenes, charts, placeholders. This is the default.
    - Write it inline or as a small `.svg` file with a `viewBox` and no fixed width or height.
    - Colour it with the palette: `fill="currentColor"` or `fill="var(--accent)"` / `var(--ink)` / `var(--wash)`, so it follows the theme. If the SVG must stand alone (an `<img>` or a file), use the exact hex values of the palette.
    - Only solid fills: no gradients, filters, blur, drop shadows or opacity.
@@ -310,14 +358,16 @@ Photos are allowed when the content is something real that people need to see: p
 
 ## 8. Motion
 
-Subtle and quick. Motion explains a change; it never decorates.
-- Entry: fade and rise 8px, 0.2s, easing `cubic-bezier(.22, 1, .36, 1)`.
-- Button fills change in 0.14s.
-- Bars grow from 0 width when they appear.
-- Bottom sheets slide up 28px and fade in.
-- A live element (a status dot, an active vehicle) may blink its opacity or drift 2px. No glowing rings.
-- Reveals in sequence use a per-item delay through a CSS variable (`--d`).
-- Every animation is switched off under `prefers-reduced-motion`.
+Expressive animations and transitions are welcome. Give a screen personality with a choreographed entrance, a smooth change of view or a playful response to a tap. Keep controls responsive and content easy to follow.
+
+Try these starting points and adjust the timing to suit the product.
+
+- Stagger a heading and its rows with an 8px rise over 0.2s using `cubic-bezier(.22, 1, .36, 1)`.
+- Slide a selection bar between tabs or transition a button's fill over 0.14s.
+- Grow chart bars from the baseline or slide a bottom sheet up 28px.
+- When a status changes, transition between opaque fills or briefly scale the leading dot. Keep the pill fully rounded, solid and the same size, with its dot and text visible throughout.
+
+With `prefers-reduced-motion: reduce` or the platform equivalent, skip animations, transitions and delays. Show the final state immediately.
 
 ---
 
@@ -331,8 +381,9 @@ Subtle and quick. Motion explains a change; it never decorates.
 
 ## 10. Before you finish, check
 
-- [ ] No rounded corners anywhere (search the CSS for `radius`).
-- [ ] No shadows, glows, gradients, blur or transparency (search for `shadow`, `gradient`, `blur`, `rgba`, `opacity`).
+- [ ] UI corners are square except for status pills and their circular dots.
+- [ ] Every status has a fully rounded, opaque solid fill, a leading dot and readable text. No outlines or plain-text fallbacks. Switch between the shortest and longest states and verify that the pills stay the same size.
+- [ ] No added UI shadows, glows, gradients, blur or translucent panels. Preserve effects in original logos.
 - [ ] Every button is either solid or bold-outlined with a transparent fill, never both.
 - [ ] No button text wraps or is cut off, at 375px and at 1440px.
 - [ ] Buttons, badges and stats in the same group are the same size.
@@ -346,8 +397,8 @@ Subtle and quick. Motion explains a change; it never decorates.
 - [ ] Dense screens keep extra detail behind info buttons; nothing needed for the main task is hidden.
 - [ ] No scrollbar shows anywhere, including the page itself, and everything still scrolls.
 - [ ] Numbers are tabular, IDs are monospace.
-- [ ] Focus outlines are visible; reduced motion is respected.
-- [ ] Every icon, illustration and logo uses only the product's palette, in solid colours (SVG first, image generation for detailed art).
+- [ ] Keyboard focus is visible. With reduced motion enabled, animations and transitions resolve immediately.
+- [ ] Existing logos still use the original assets, proportions, colours and effects. Only newly created artwork follows the palette and SVG rules.
 - [ ] Photos appear only for real things (products, food, places, people, news), with square corners, one ratio per set and no text over them.
 - [ ] No emoji, no purple-on-white SaaS look.
 
@@ -360,12 +411,14 @@ These win over anything else in this file.
 1. No fixed palette. Each product chooses its own colours within the roles in section 3.
 2. The result must be clean and evenly spaced.
 3. Button text never breaks onto two lines. If it would, fix the label or the layout. Buttons in a group are never different lengths.
-4. Flat and bold, with sharp corners. Everything is a solid colour. No glows.
+4. Use solid fills throughout the UI. Keep corners sharp except on status pills and their dots. Never add UI glows.
 5. Buttons are either solid colour with no outline, or a bold outline with a transparent fill. Never an outline plus a solid colour.
 6. On information dense screens, hide extra detail behind info icons that show it on hover or in a pop-up.
 7. Headings, main text labels and all button text are in Title Case. Units, abbreviations and codes keep their normal form (15 min, kg, ETA), and data values keep the case they were entered in.
 8. Use white space as much as possible instead of containers. Don't put content inside cards or boxes; create the distinction with space.
-9. Make icons and artwork to match the chosen palette: write SVGs where needed, and use an image generation skill if one is available for detailed art. Real-world photos are allowed only for real things people need to see, such as products, food, places, people and news.
+9. Keep the existing logo, including any built-in glow. Never replace it with a simplified SVG to match the UI. Apply the palette and SVG rules only to new artwork. Use photos for real things people need to see.
 10. No eyebrows (kickers): no small labels above headings like "02 / Pricing Plans", and no decorative uppercase text anywhere.
 11. To highlight words in a heading, use a comic-style marker line under them or just change their colour. Never italics, a second font, a different weight or gradient text.
 12. Hide all scrollbars, including the main page scrollbar on websites. Scrolling itself must still work.
+13. Every status gets a fully rounded pill with an opaque solid fill, a leading circular dot and a visible label. Match widths and heights within a group. Never use outlines, square badges or plain text for status.
+14. Expressive animations and transitions are welcome. Show the final state immediately when reduced motion is enabled.

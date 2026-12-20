@@ -10,13 +10,16 @@ It's named after the stoa, the plain colonnade where the Stoics taught: square p
 
 ## What It Asks For
 
-- Sharp 0px corners and solid colours. No shadows, glows or gradients.
+- Sharp 0px corners and solid colours across the UI, with fully rounded pills for status labels.
+- Equal-sized status pills with an opaque solid fill, a leading dot and readable text. No outlines or plain-text statuses.
+- Original logos stay intact, including any built-in glow. Keep added shadows, glows and gradients off the UI.
 - White space instead of containers. Content sits on the page, grouped by space, alignment and bold headings.
 - One accent colour, chosen for the product. There is no fixed palette.
 - Bold, tightly tracked headings and Title Case labels and buttons.
 - Buttons that are either solid or bold-outlined, never wrap onto two lines, and match in size within a group.
 - Extra detail tucked behind info buttons on busy screens.
-- Icons and artwork made in the product's own colours, as SVG or with image generation.
+- New icons and artwork made in the product's own colours, as SVG or with image generation.
+- Expressive animations and transitions that respect reduced motion preferences.
 
 The full rules, layouts for phone, desktop and web, components and a final checklist are in [DESIGN.md](DESIGN.md).
 
