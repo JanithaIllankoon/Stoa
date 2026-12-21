@@ -13,10 +13,12 @@ It's named after the stoa, the plain colonnade where the Stoics taught: square p
 - Sharp 0px corners and solid colours across the UI, with fully rounded pills for status labels.
 - Equal-sized status pills with an opaque solid fill, a leading dot and readable text. No outlines or plain-text statuses.
 - Original logos stay intact, including any built-in glow. Keep added shadows, glows and gradients off the UI.
-- White space instead of containers. Content sits on the page, grouped by space, alignment and bold headings.
+- White space instead of containers. Content sits on the page, grouped by space, alignment and bold headings. A thin black line separates panels only when space isn't enough.
 - One accent colour, chosen for the product. There is no fixed palette.
 - Bold, tightly tracked headings and Title Case labels and buttons.
-- Buttons that are either solid or bold-outlined, never wrap onto two lines, and match in size within a group.
+- Buttons that are either solid or bold-outlined and never wrap onto two lines. In one window or side they share the same height, the same gap and the same full width.
+- Red for errors and for actions that delete or risk something, and nothing else.
+- Long choices collapsed to the chosen option, opened with a click.
 - Extra detail tucked behind info buttons on busy screens.
 - New icons and artwork made in the product's own colours, as SVG or with image generation.
 - Expressive animations and transitions that respect reduced motion preferences.

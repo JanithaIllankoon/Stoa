@@ -23,12 +23,12 @@ If a screen could pass as a generic SaaS template (a grid of rounded white cards
 1. **0px corners by default.** Keep buttons, inputs, chips and initials avatars square. Status labels are the exception. Always use equal-sized, fully rounded solid pills with a leading circular dot and visible text (section 6.3). Avoid a global radius reset that would flatten them.
 2. **Solid colour only.** Every surface, button, badge and icon tile is one flat colour. No gradients, glassy blur (`backdrop-filter`), semi-transparent panels or textures. Exceptions include existing logos (section 7), the dimmed backdrop behind a dialog and photos of real things (section 7.2).
 3. **Keep existing logos intact.** Never redraw or replace a logo to satisfy the UI rules. Keep effects built into the asset. Remove any added glow from the surrounding UI. Avoid shadows, glow rings and halos on UI elements. An `inset` box-shadow is allowed only as a solid edge bar (section 6.4).
-4. **White space, not containers.** Don't put content in cards, boxes or panels. Separate sections and groups with space, alignment and headings (section 5.1). Never draw a border around a group of content. Hairline `1px` lines are only for table rows, a header underline, or a divider in a sidebar.
-5. **Buttons are either solid or outlined, never both** (section 6.1).
-6. **Button text stays on one line, and buttons in a group are the same size** (section 6.1).
+4. **White space, not containers.** Don't put content in cards, boxes or panels. Separate sections and groups with space, alignment and headings (section 5.1). Never draw a border around a group of content. Hairline `1px` lines are only for table rows, a header underline, or a divider in a sidebar. When panels side by side are hard to tell apart with space alone, put one black line between them (section 5.1.1).
+5. **Text buttons are either solid or outlined, never both** (section 6.1). Small icon buttons such as close, back and info are plain icons with no fill (section 6.1.1).
+6. **Button text stays on one line, and all buttons in the same window, panel or side match**: same height, same gap, and rows that fill the same width (section 6.1).
 7. **Title Case** for headings, labels, buttons, tabs, badges and navigation (section 4.1).
-8. **One accent colour per product**, plus neutrals, plus status colours (ok, warn, error) used only for status.
-9. **Even spacing.** Use a small set of spacing values and repeat them. The same kind of gap is the same size everywhere on the screen.
+8. **One accent colour per product**, plus neutrals, plus status colours (ok, warn, error). Green and amber are only for status. Red is for errors and for actions that delete or risk something (section 3.1).
+9. **Even spacing.** Use a small set of spacing values and repeat them. The same kind of gap is the same size everywhere on the screen, including the gap between buttons.
 10. **Hide every scrollbar**, including the main page scrollbar of a website, sidebars, tables, dialogs and any other scrolling area, in every browser. Scrolling still works by wheel, trackpad, touch and keyboard.
     ```css
     html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
@@ -55,16 +55,40 @@ No fixed palette. Pick a light or dark theme and one accent that suits the produ
 | `--ink` / `--text` | Main text | A tinted near-black (navy, charcoal) on light; a warm off-white on dark. Pure black or white only for a deliberately black-and-white product |
 | `--muted` | Secondary text | The ink colour pulled toward grey; must still pass 4.5:1 contrast on `--bg` |
 | `--line` | Hairlines only | Slightly darker than `--card` |
+| `--divider` | Lines between panels (section 5.1.1) | Black or the near-black ink on light themes; a clearly visible light grey on dark themes |
 | `--accent` | The one accent | A strong, saturated colour. A lighter tint of it may be used as a second "soft" accent |
-| `--wash` | Pale accent fill | A very pale version of the accent, for info buttons, the selected tab, and a focus block or alert band when one is needed |
-| `--ok` / `--warn` / `--error` | Status | Deep, readable green, amber and red, each with a pale wash for an alert band |
+| `--wash` | Pale accent fill | A very pale version of the accent, for the selected tab or option, ordinary messages (section 6.10), and a focus block when one is needed |
+| `--ok` / `--warn` / `--error` | Status | Deep, readable green, amber and red, each with a pale wash for a message and a text shade that reads on that wash |
 
 Rules:
 - Reserve the UI accent for the primary action, the selected state and the key number. Existing logos and wordmarks keep their original colours.
-- Status colours appear only where a status is shown.
+- Green and amber appear only where a status is shown. Red also marks risky actions (section 3.1).
 - Text on a wash uses the strong version of the same colour.
 - A large solid block of ink (a dark sidebar, a full-width dark band, a dark half of a split screen) is a good way to create hierarchy. Use it once per screen at most.
 - Check contrast: body text 4.5:1, large headings and icons 3:1.
+
+### 3.1 Using red
+
+Red means "stop and look". It has two jobs: something is wrong, or this action can lose or expose something. Because it's rare, people notice it.
+
+Use red for:
+- **Actions that delete, reset or remove**: "Delete Script", "Reset Settings", "Forget PC". Solid red fill with white text.
+- **Actions that skip a safety step**: "Start Anyway" when a protection is off.
+- **The dialog that confirms a risky action** (section 6.11): a red title and a 4px red bar along its top edge.
+- **Error messages** (section 6.10): something failed, or a setting can't work, such as a shortcut another app already uses. The whole message is red, including its main button.
+- **Bad states**: the "Off" or "Error" status pill, and the text of a failed step.
+
+Rules:
+- Say what the red action does. "Delete Script", never "OK" or "Yes". Colour is never the only sign.
+- Don't use red for "Cancel", "Close", "Sign Out", required fields, sale prices, counts or decoration.
+- A plain delete icon in a toolbar is a red icon with no fill, and fills solid red on hover.
+- If the brand colour is red, use ink as the accent on screens that have risky actions, so the two can't be confused.
+- Use three shades: a deep red for fills with white text, a pale wash for message backgrounds, and a text red. On dark themes the wash turns dark and the text turns light, because the deep red can't be read on a near-black page. These values pass 4.5:1, and suit most palettes:
+
+| | Fill (White Text) | Fill On Hover | Wash | Text On Page Or Wash |
+|---|---|---|---|---|
+| Light | `#b32632` | `#941c27` | `#ffeaec` | `#9f1728` |
+| Dark | `#b32632` | `#941c27` | `#4e1f29` | `#ffbac2` |
 
 ---
 
@@ -142,20 +166,42 @@ How to group without containers:
 - **Headings as dividers**: a bold heading, with nothing above it, opens each section. The space above a heading is about twice the space below it, so the heading belongs to what follows.
 - **Type weight and size** carry the hierarchy: bold for names and values, muted for labels and meta, big for the one number that matters.
 - **Columns**: on desktop, put related groups side by side in a grid with a wide gap (40px+) instead of boxing each one.
-- **Hairlines** (1px `--line`) only where a long list or table needs row separation. Never around a group.
+- **Hairlines** (1px `--line`) only where a long list or table needs row separation. Never around a group. Panels that run together get a stronger line (section 5.1.1).
 
 What may still have a solid fill:
-- Controls: buttons, inputs, chips, badges, info buttons.
+- Controls: buttons, inputs, chips, badges, the options of a collapsing list.
 - Page regions that run edge to edge: a sidebar, a top bar, a bottom tab bar, one half of a split screen, a full-width illustration band. These are parts of the page, not boxes on it.
 - Dialogs, bottom sheets and tooltips.
+- Messages that appear when something happens (section 6.10).
 - A table's header row.
 - **At most one focus block per screen** for the thing that needs attention right now (the current step of a journey, an active alert). Use it only if space and type can't make it stand out enough on their own.
 
 If you're about to wrap something in a box, first try more space above and below it, a bigger heading, or moving it to its own column.
 
+### 5.1.1 Lines between panels
+
+White space comes first. But in a dense app window, such as a list, an editor and a controls panel side by side, there may not be enough room for space to show where one panel ends and the next begins. Then draw a line.
+
+- **When**: two panels share the same page colour, do different jobs, and still run together after you've tried a wider gap. If one of them already has its own solid fill, like an ink sidebar, the change of colour is the divider and no line is needed.
+- **How**: one straight `1px` solid line in `--divider`: black or near-black on light themes, light grey on dark themes, where black would disappear. No shadow, no gradient, no dashes.
+- **Full length**: it runs the whole height of the panels (or the whole width, for one above the other) and touches the window edges or another divider. It never floats or stops short.
+- **One line per boundary**: put it on one panel only, so two borders never sit side by side. Never close it into a box around a panel.
+- Keep equal padding on both sides of the line, 16–24px, so content never touches it.
+- Use the same thickness and colour for every panel divider on the screen. If panel headers have a line under them, give the headers one height so those lines meet across the panels.
+- When panels stack on a narrow screen, the vertical line becomes a horizontal one between them.
+- Inside a panel, go back to white space and headings.
+
+```css
+.panel { padding-inline: 20px; }
+.panel + .panel { border-left: 1px solid var(--divider); }
+@media (max-width: 899px) {
+  .panel + .panel { border-left: 0; border-top: 1px solid var(--divider); }
+}
+```
+
 ### 5.2 Mobile layout
 
-- Top bar: original logo on the left, with the product name if needed, and square icon buttons on the right (language, help).
+- Top bar: original logo on the left, with the product name if needed, and plain icon buttons on the right (language, help).
 - Identity strip under it: who is using the app, their role in muted text, then square action blocks.
 - Status line: a status pill ("No Active Alerts") on the left and its action on the right. Keep the pill even when the row becomes a full-width alert band.
 - Main content follows a **vertical spine**: a thin coloured line down the left with square nodes for each step. The content of each step sits on the page beside its node, with no box. The current step gets a solid accent node, a bigger heading and its actions; past steps are solid squares; future steps are pale squares with muted text. The current step may be the screen's one focus block (5.1) if it still doesn't stand out.
@@ -191,16 +237,17 @@ If you're about to wrap something in a box, first try more space above and below
 
 ### 6.1 Buttons
 
-**Two styles only. Pick one per button:**
+**Two styles only for buttons with text. Pick one per button:**
 - **Solid**: a solid fill (accent, ink or `--control`) with no outline or border.
 - **Outline**: a bold 2–3px solid outline in the accent or ink colour with a transparent fill. The text is the same colour as the outline.
 
 Never put an outline on a solid button, never use a thin 1px outline, and never use a tinted or semi-transparent fill.
 
 Shape and size:
-- 0px corners, fixed height 44–48px, `padding: 0 16–24px`, bold text (600–700), Title Case.
+- 0px corners, one fixed height per window or panel (44px, or 48px), `padding: 0 16–24px`, bold text (600–700), Title Case.
 - **Primary**: solid accent or ink with white text, often full width, can end with an arrow icon ("Save Decision →").
 - **Secondary**: solid `--control` with ink text, or the outline style.
+- **Risky**: solid red with white text (section 3.1).
 - **Text link**: accent coloured, bold, underlined on hover. Only for low-weight actions like "View All".
 - Hover changes the solid fill one step (outline buttons fill solid on hover); active nudges down 1px (`transform: translateY(1px)`).
 - Disabled: solid grey fill with muted text.
@@ -211,11 +258,26 @@ Shape and size:
 - Don't shrink the font to make it fit.
 - Check every button at 375px wide, and in every language the app supports.
 
-**Same size in a group.** Buttons that sit together are the same width and height.
-- A row of buttons uses a grid of equal columns: `display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 6px;`. Don't size each button to its own text.
+**Same size, same gap, across the whole side.** Look at every button in one window, dialog, sidebar or side panel together, not one row at a time.
+- **Same height**: every text button in that window or side has the same height. Only its one main action ("Start", "Save") may be taller, 48px beside 44px, and it takes a full-width line of its own. Sidebar navigation items (section 5.3) are their own set and match each other.
+- **Same outer edges**: every row of buttons fills the full width of its panel, so all rows start and end on the same two lines.
+- **Equal columns**: buttons in a row share that width equally. Rows with the same number of buttons therefore match exactly. A row of three may have narrower buttons than a row of two, but never different widths inside one row. Don't size a button to its own text.
+- **Same gap**: 8px between buttons side by side and 8px between stacked rows. Pick one value for the product and never mix. Leave 24px between a set of buttons and the content above it.
 - Stacked buttons are all full width.
+- An icon-only button that ends a row ("New", "Import", then a backup icon) is a square as wide as the row is tall; the text buttons share the rest equally.
+- An input beside a button has the same height as the button.
+- Hiding a button, or adding a third, must not leave a hole: the others grow or shrink to fill the row. A grid with automatic columns does this on its own:
+  ```css
+  .actions { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+  .actions > button { height: 44px; padding-inline: 8px; white-space: nowrap; }
+  ```
 - If the longest label won't fit in an equal column, shorten the labels or stack the buttons; don't make one button wider than the others.
 - Segmented choices (Reviewed / Dismissed) are equal width blocks side by side; the chosen one fills solid.
+
+### 6.1.1 Icon buttons and toolbars
+- **Close, back, more, info and similar icons are plain**: just the line icon in ink or accent, with no tile, circle or fill behind it. Hover changes the icon colour. Keep a 44px square touch area around the icon, and an `aria-label`.
+- **Toolbar tools** (formatting, playback) are the exception: each icon sits on a 44px square `--control` tile so it reads as a tool. Put a short label (12px, one word) under each one, so nobody has to guess. Every tool takes the same width, and the labels hide when there's no room.
+- An info or close icon in the same row as the tools stays plain.
 
 ### 6.2 Inputs
 - Solid filled background (`--control`), no border box, 44–48px tall.
@@ -290,14 +352,90 @@ When a screen has a lot to say, keep the main view short and put the extra detai
 
 - Show only what's needed to act: the status, the key number, the main action.
 - Put explanations, definitions, technical details, "why is this here", and secondary data behind a small **info button** placed right next to the thing it explains (a row, a heading, a field, a badge).
-- The info button is a square solid tile (36–40px, `--wash` or `--card` fill, accent coloured `?` or `i` line icon) with an `aria-label` that names what it explains ("About Order #1048").
+- The info button is a plain accent coloured `?` or `i` line icon with no fill (section 6.1.1), with an `aria-label` that names what it explains ("About Order #1048").
 - **Desktop**: a short note (one or two lines) can show on hover and keyboard focus as a solid tooltip block (ink fill, page-colour text, 0px corners, no shadow). Anything longer opens on click.
 - **Mobile**: tap opens a pop-up: a native `<dialog>` that rises from the bottom as a sheet on phones and sits centred on wider screens (`margin: auto auto 0`, then `margin: auto` from 768px), max height 85dvh, scrolls inside.
-- The pop-up is a solid block: a Title Case heading matching the button's label, a square close button top-right, then the content in plain sentences, lists or a small detail table. Escape and the close button both close it; page scroll is locked while it's open.
+- The pop-up is a solid block: a Title Case heading matching the button's label, a plain close icon top-right, then the content in plain sentences, lists or a small detail table. Escape and the close button both close it; page scroll is locked while it's open.
 - Never hide anything the user needs to complete the main task behind an info button.
 
 ### 6.8 Empty and placeholder art
 Never leave a blank grey box. Draw a simple themed placeholder with solid shapes (for example, a film-strip frame for a missing poster, with the title as a faint watermark in a slightly lighter solid colour).
+
+### 6.9 Collapsing lists
+
+When someone picks one option and rarely changes it, don't keep the whole list open. Show only the chosen option, and open the rest when it's clicked.
+
+- **Use it for** a choice of three or more options with an icon or a longer name, such as "Scrolling Mode". For two or three short options use segmented buttons (section 6.1), which show everything at once.
+- **Closed**: one full-width row, 44px tall, with the icon, the name in bold and a down chevron on the right. It uses the selected look (`--wash` fill, accent text), so the current choice is always readable.
+- **Open**: all options as rows of the same size, 4px apart. The chosen one keeps its selected look, and a tick replaces the chevron. The list pushes the content under it down; it doesn't float over it.
+- Picking an option closes the list. So does clicking outside it, or clicking the chosen option again.
+- Rows slide open and shut in about 0.24s by height and opacity. With reduced motion they switch at once.
+- Build it from real radio buttons in a `fieldset`, so arrow keys and screen readers work. Moving with the arrow keys changes the choice without opening or closing the list.
+- Start closed. Never collapse the main action, an error, or anything needed to finish the task.
+- The heading stays visible above the list, with an info icon beside it if the options need explaining.
+
+```html
+<fieldset class="choices collapsed" aria-labelledby="mode-title">
+  <label class="choice"><input type="radio" name="mode" checked><b>Fixed Speed</b><span class="end" aria-hidden="true"></span></label>
+  <label class="choice"><input type="radio" name="mode"><b>Voice Pace</b><span class="end" aria-hidden="true"></span></label>
+</fieldset>
+```
+
+```css
+.choices { display: grid; margin: 0; padding: 0; border: 0; }
+.choice {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  height: 44px; padding: 0 12px; overflow: hidden; cursor: pointer;
+  background: var(--control);
+  transition: height .24s ease, margin-top .24s ease, opacity .2s ease;
+}
+.choice + .choice { margin-top: 4px; }
+.choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choice .end { margin-left: auto; } /* holds the chevron when closed, the tick when open */
+.choice:has(:checked) { background: var(--wash); color: var(--accent); }
+.choice:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.choices.collapsed .choice { margin-top: 0; }
+.choices.collapsed .choice:not(:has(:checked)) { height: 0; opacity: 0; pointer-events: none; }
+```
+
+```js
+const list = document.querySelector(".choices");
+let byArrow = false; // arrow keys also fire a click on radios; they shouldn't open or close the list
+list.addEventListener("keydown", (e) => (byArrow = e.key.startsWith("Arrow")));
+list.querySelectorAll("input").forEach((input) => input.addEventListener("click", () => {
+  if (byArrow) byArrow = false;
+  else list.classList.toggle("collapsed");
+}));
+document.addEventListener("click", (e) => {
+  if (!list.contains(e.target)) list.classList.add("collapsed");
+});
+```
+
+### 6.10 Messages
+
+A message tells people something just happened or needs fixing. It appears in the panel it's about.
+
+- A solid pale block, full panel width, 12px padding, no border: `--wash` for information, the amber wash for a warning, the red wash for an error.
+- The text comes first, on its own full-width line. The buttons go on a new line under it and fill the width: one button takes the whole line, two share it equally.
+- Offer the fix, not just the problem: "Change Hotkey", "Open Camera Settings", "Try Again".
+- In an error message the main button is solid red with white text, and the second one is solid page colour with red text.
+- Messages stack 8px apart. One that closes by itself shows a 3px bar running out along its bottom edge, and waits while the pointer or keyboard focus is on it. Errors stay until they're fixed or closed.
+
+### 6.11 Dialogs
+
+- Title, one or two plain sentences, then the buttons in one row of equal columns that fills the dialog, 24px below the text. On phones they stack at full width.
+- Order: "Cancel" first, the other choice in the middle, the main action last.
+- **Risky dialogs** have a red title and a 4px solid red bar along the top edge. The button that deletes or risks something is red.
+- When a safe way forward exists, it's the main action in the accent colour, and the risky one is the red choice beside it: "Cancel", "Start Anyway", "Turn On And Start".
+- Keyboard focus starts on "Cancel", so pressing Enter by accident never does damage. Escape cancels.
+
+### 6.12 Setup steps
+
+When a feature needs something installed or turned on first, show the steps in the place where the feature will be.
+
+- Numbered steps, each with a bold name, one sentence, and the button or link that does it. A finished step gets a green tick.
+- Check progress automatically, so nobody has to press "Refresh".
+- Hide the feature's own controls, examples and inputs until every step is done. Never show controls that can't work yet.
 
 ---
 
@@ -364,6 +502,7 @@ Try these starting points and adjust the timing to suit the product.
 
 - Stagger a heading and its rows with an 8px rise over 0.2s using `cubic-bezier(.22, 1, .36, 1)`.
 - Slide a selection bar between tabs or transition a button's fill over 0.14s.
+- Slide a collapsing list open and shut over 0.24s (section 6.9).
 - Grow chart bars from the baseline or slide a bottom sheet up 28px.
 - When a status changes, transition between opaque fills or briefly scale the leading dot. Keep the pill fully rounded, solid and the same size, with its dot and text visible throughout.
 
@@ -384,9 +523,12 @@ With `prefers-reduced-motion: reduce` or the platform equivalent, skip animation
 - [ ] UI corners are square except for status pills and their circular dots.
 - [ ] Every status has a fully rounded, opaque solid fill, a leading dot and readable text. No outlines or plain-text fallbacks. Switch between the shortest and longest states and verify that the pills stay the same size.
 - [ ] No added UI shadows, glows, gradients, blur or translucent panels. Preserve effects in original logos.
-- [ ] Every button is either solid or bold-outlined with a transparent fill, never both.
+- [ ] Every text button is either solid or bold-outlined with a transparent fill, never both. Close, back and info icons have no fill.
 - [ ] No button text wraps or is cut off, at 375px and at 1440px.
-- [ ] Buttons, badges and stats in the same group are the same size.
+- [ ] In each window, panel or side, buttons share one height and one gap, and every row starts and ends on the same edges with equal columns.
+- [ ] Badges and stats in the same group are the same size.
+- [ ] Everything that deletes or risks something is red and says what it does. Nothing else is red except errors and bad states.
+- [ ] Long choices are collapsed to the chosen option, and open and close by mouse, touch and keyboard.
 - [ ] Headings, buttons, tabs, labels and badges are in Title Case; only explanatory sentences are not.
 - [ ] No eyebrows: nothing small, numbered, uppercase or monospace sits above a heading.
 - [ ] Headings use one font, weight and style; any highlight is a marker line or a colour change on one short phrase.
@@ -394,6 +536,7 @@ With `prefers-reduced-motion: reduce` or the platform equivalent, skip animation
 - [ ] Only one accent colour, used only for actions, selection and key numbers.
 - [ ] No cards or boxed panels: groups are made by space, alignment and headings, with at most one focus block on the screen.
 - [ ] Space between groups is clearly bigger than space inside a group.
+- [ ] Panels are easy to tell apart. Where space isn't enough, a single full-length black line (light on dark themes) separates them, and never forms a box.
 - [ ] Dense screens keep extra detail behind info buttons; nothing needed for the main task is hidden.
 - [ ] No scrollbar shows anywhere, including the page itself, and everything still scrolls.
 - [ ] Numbers are tabular, IDs are monospace.
@@ -410,15 +553,17 @@ These win over anything else in this file.
 
 1. No fixed palette. Each product chooses its own colours within the roles in section 3.
 2. The result must be clean and evenly spaced.
-3. Button text never breaks onto two lines. If it would, fix the label or the layout. Buttons in a group are never different lengths.
+3. Button text never breaks onto two lines. If it would, fix the label or the layout. Buttons in the same window, panel or side share one height and one gap, their rows fill the same width, and buttons in a row are never different lengths.
 4. Use solid fills throughout the UI. Keep corners sharp except on status pills and their dots. Never add UI glows.
-5. Buttons are either solid colour with no outline, or a bold outline with a transparent fill. Never an outline plus a solid colour.
+5. Text buttons are either solid colour with no outline, or a bold outline with a transparent fill. Never an outline plus a solid colour. Close, back and info icons are plain, with no fill behind them.
 6. On information dense screens, hide extra detail behind info icons that show it on hover or in a pop-up.
 7. Headings, main text labels and all button text are in Title Case. Units, abbreviations and codes keep their normal form (15 min, kg, ETA), and data values keep the case they were entered in.
-8. Use white space as much as possible instead of containers. Don't put content inside cards or boxes; create the distinction with space.
+8. Use white space as much as possible instead of containers. Don't put content inside cards or boxes; create the distinction with space. If panels side by side are still hard to tell apart, separate them with one thin black line (light on dark themes), never a box.
 9. Keep the existing logo, including any built-in glow. Never replace it with a simplified SVG to match the UI. Apply the palette and SVG rules only to new artwork. Use photos for real things people need to see.
 10. No eyebrows (kickers): no small labels above headings like "02 / Pricing Plans", and no decorative uppercase text anywhere.
 11. To highlight words in a heading, use a comic-style marker line under them or just change their colour. Never italics, a second font, a different weight or gradient text.
 12. Hide all scrollbars, including the main page scrollbar on websites. Scrolling itself must still work.
 13. Every status gets a fully rounded pill with an opaque solid fill, a leading circular dot and a visible label. Match widths and heights within a group. Never use outlines, square badges or plain text for status.
 14. Expressive animations and transitions are welcome. Show the final state immediately when reduced motion is enabled.
+15. Red is for errors and for actions that delete or risk something. Those are always red, and apart from bad states such as an "Off" pill, nothing else in the UI is.
+16. Collapse a long choice to the chosen option and open it on click. Never collapse the main action or an error.
