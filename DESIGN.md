@@ -262,6 +262,7 @@ Shape and size:
 - **Same height**: every text button in that window or side has the same height. Only its one main action ("Start", "Save") may be taller, 48px beside 44px, and it takes a full-width line of its own. Sidebar navigation items (section 5.3) are their own set and match each other.
 - **Same outer edges**: every row of buttons fills the full width of its panel, so all rows start and end on the same two lines.
 - **Equal columns**: buttons in a row share that width equally. Rows with the same number of buttons therefore match exactly. A row of three may have narrower buttons than a row of two, but never different widths inside one row. Don't size a button to its own text.
+- **Navigation boxes and steps too**: every box in a top bar, tab row or row of steps has the same fixed width and height, whatever its label says. Size them all to fit the longest label. If lines join the boxes, the lines are all the same length.
 - **Same gap**: 8px between buttons side by side and 8px between stacked rows. Pick one value for the product and never mix. Leave 24px between a set of buttons and the content above it.
 - Stacked buttons are all full width.
 - An icon-only button that ends a row ("New", "Import", then a backup icon) is a square as wide as the row is tall; the text buttons share the rest equally.
